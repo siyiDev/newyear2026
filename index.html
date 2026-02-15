@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎊 新年快乐 2026！</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://unpkg.com/bits-ui@latest/dist/bits-ui.global.prod.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: #0a0a0a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    .font-festive {
+      font-family: 'ZCOOL KuaiLe', cursive;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #FFD700, #FF6B6B, #FFE66D, #4ECDC4, #A855F7, #FFD700);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-shift 3s ease infinite;
+    }
+    
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .firework {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    @keyframes firework-launch {
+      0% { transform: translateY(100vh) scale(0); opacity: 1; }
+      50% { transform: translateY(50vh) scale(1); opacity: 1; }
+      100% { transform: translateY(30vh) scale(0); opacity: 0; }
+    }
+    
+    @keyframes firework-explode {
+      0% { transform: scale(0); opacity: 1; }
+      50% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    
+    .card-glow {
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), 0 0 60px rgba(255, 107, 107, 0.2);
+    }
+    
+    .pulse-gold {
+      animation: pulse-gold 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 215, 0, 0.4); }
+    }
+    
+    .rainbow-border {
+      background: linear-gradient(90deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #9400D3);
+      padding: 3px;
+      border-radius: 16px;
+    }
+    
+    .rainbow-border-inner {
+      background: #0a0a0a;
+      border-radius: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Fireworks Background -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div v-for="fw in fireworks" :key="fw.id" 
+           class="firework"
+           :style="{
+             left: fw.x + '%',
+             background: fw.color,
+             animation: `firework-launch ${fw.duration}ms ease-out forwards`,
+             animationDelay: fw.delay + 'ms'
+           }">
+      </div>
+      <div v-for="exp" in explosions" :key="exp.id"
+           class="fixed w-32 h-32 pointer-events-none"
+           :style="{
+             left: exp.x + '%',
+             top: exp.y + '%',
+             background: `radial-gradient(circle, ${exp.color} 0%, transparent 70%)`,
+             animation: `firework-explode ${exp.duration}ms ease-out forwards`,
+             animationDelay: exp.delay + 'ms'
+           }">
+      </div>
+    </div>
+    
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 pointer-events-none">
+      <div v-for="p in particles" :key="'p'+p.id"
+           class="particle"
+           :style="{
+             left: p.x + '%',
+             top: p.y + '%',
+             background: p.color,
+             animation: `float ${p.duration}s ease-in-out infinite`,
+             animationDelay: p.delay + 's'
+           }">
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+      
+      <!-- Title -->
+      <h1 class="font-festive text-6xl md:text-8xl lg:text-9xl text-center mb-8 gradient-text animate-bounce">
+        🧧 新年快乐 🧧
+      </h1>
+      
+      <!-- Year Display -->
+      <div class="rainbow-border mb-12">
+        <div class="rainbow-border-inner px-12 py-6">
+          <h2 class="font-festive text-7xl md:text-9xl lg:text-[12rem] text-center gradient-text">
+            2026
+          </h2>
+        </div>
+      </div>
+      
+      <!-- Countdown -->
+      <div class="text-center mb-12">
+        <p class="text-2xl md:text-3xl text-yellow-300 mb-4">距新年还有</p>
+        <div class="flex gap-4 md:gap-8 justify-center">
+          <div class="bg-gradient-to-br from-red-600 to-red-800 rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[120px] card-glow">
+            <span class="block text-3xl md:text-5xl font-bold text-white">{{ countdown.days }}</span>
+            <span class="text-xs md:text-sm text-red-200">天</span>
+          </div>
+          <div class="bg-gradient-to-br from-orange-600 to-orange-800 rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[120px] card-glow">
+            <span class="block text-3xl md:text-5xl font-bold text-white">{{ countdown.hours }}</span>
+            <span class="text-xs md:text-sm text-orange-200">时</span>
+          </div>
+          <div class="bg-gradient-to-br from-yellow-600 to-yellow-800 rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[120px] card-glow">
+            <span class="block text-3xl md:text-5xl font-bold text-white">{{ countdown.minutes }}</span>
+            <span class="text-xs md:text-sm text-yellow-200">分</span>
+          </div>
+          <div class="bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-4 md:p-6 min-w-[80px] md:min-w-[120px] card-glow">
+            <span class="block text-3xl md:text-5xl font-bold text-white">{{ countdown.seconds }}</span>
+            <span class="text-xs md:text-sm text-green-200">秒</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Lucky Message -->
+      <div class="bg-gradient-to-r from-purple-900 via-red-900 to-purple-900 rounded-3xl p-8 mb-12 max-w-2xl card-glow pulse-gold">
+        <p class="text-2xl md:text-4xl text-center text-white font-bold">
+          🎰 {{ luckyMessage }}
+        </p>
+      </div>
+      
+      <!-- Wishes Buttons -->
+      <div class="flex flex-wrap gap-4 justify-center mb-12">
+        <button @click="showWish = 'wealth'"
+                class="px-8 py-4 bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-full text-xl font-bold text-black hover:scale-110 transition-transform cursor-pointer">
+          💰 财源广进
+        </button>
+        <button @click="showWish = 'health'"
+                class="px-8 py-4 bg-gradient-to-r from-green-500 to-green-700 rounded-full text-xl font-bold text-white hover:scale-110 transition-transform cursor-pointer">
+          🏥 身体健康
+        </button>
+        <button @click="showWish = 'love'"
+                class="px-8 py-4 bg-gradient-to-r from-pink-500 to-pink-700 rounded-full text-xl font-bold text-white hover:scale-110 transition-transform cursor-pointer">
+          💕 爱情甜蜜
+        </button>
+        <button @click="showWish = 'career'"
+                class="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full text-xl font-bold text-white hover:scale-110 transition-transform cursor-pointer">
+          📈 事业有成
+        </button>
+      </div>
+      
+      <!-- Wish Display -->
+      <transition name="bounce">
+        <div v-if="showWish" class="text-center mb-12">
+          <div class="text-6xl md:text-8xl mb-4">
+            {{ wishEmoji }}
+          </div>
+          <p class="text-3xl md:text-5xl font-bold gradient-text">
+            {{ wishText }}
+          </p>
+        </div>
+      </transition>
+      
+      <!-- Interactive Lanterns -->
+      <div class="flex gap-8 mb-12">
+        <div v-for="lantern in lanterns" :key="lantern.id"
+             class="cursor-pointer transform hover:scale-125 transition-transform duration-300"
+             @click="lightLantern(lantern.id)"
+             :style="{ opacity: lantern.lit ? 1 : 0.5 }">
+          <div class="text-6xl md:text-8xl">{{ lantern.lit ? '🏮' : '🔴' }}</div>
+        </div>
+      </div>
+      
+      <!-- Name Input -->
+      <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 max-w-md w-full">
+        <h3 class="text-2xl text-center text-white mb-6">留下你的祝福</h3>
+        <input v-model="name" 
+               type="text" 
+               placeholder="你的名字"
+               class="w-full px-6 py-4 rounded-xl bg-white/20 text-white placeholder-white/50 text-xl border-2 border-transparent focus:border-yellow-400 outline-none mb-4">
+        <textarea v-model="wish" 
+                  rows="3"
+                  placeholder="新年祝福..."
+                  class="w-full px-6 py-4 rounded-xl bg-white/20 text-white placeholder-white/50 text-lg border-2 border-transparent focus:border-yellow-400 outline-none mb-4"></textarea>
+        <button @click="submitWish"
+                class="w-full py-4 bg-gradient-to-r from-red-500 to-yellow-500 rounded-xl text-2xl font-bold text-white hover:opacity-90 transition-opacity cursor-pointer">
+          🚀 发送祝福
+        </button>
+      </div>
+      
+      <!-- Footer -->
+      <p class="text-white/50 text-center mt-12">
+        Made with ❤️ by AI Assistant | 2026新年特供
+      </p>
+    </div>
+    
+    <!-- Toast Notification -->
+    <transition name="slide">
+      <div v-if="toast" 
+           class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-500 to-yellow-500 text-white px-8 py-4 rounded-2xl text-xl font-bold shadow-2xl z-50">
+        {{ toast }}
+      </div>
+    </transition>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted, onUnmounted } = Vue;
+    
+    createApp({
+      setup() {
+        const name = ref('');
+        const wish = ref('');
+        const showWish = ref('');
+        const toast = ref('');
+        
+        const countdown = ref({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        
+        const luckyMessages = [
+          '一夜暴富 💰',
+          '心想事成 ✨',
+          '好运连连 🍀',
+          '福气冲天 🧧',
+          '666666 🔥',
+          '升职加薪 📈',
+          '桃花朵朵 🌸',
+          '诸事大吉 🎊'
+        ];
+        const luckyMessage = ref(luckyMessages[Math.floor(Math.random() * luckyMessages.length)]);
+        
+        const fireworks = ref([]);
+        const explosions = ref([]);
+        const particles = ref([]);
+        const lanterns = ref([
+          { id: 1, lit: false },
+          { id: 2, lit: false },
+          { id: 3, lit: false },
+          { id: 4, lit: false },
+          { id: 5, lit: false }
+        ]);
+        
+        const wishEmoji = computed(() => {
+          const map = { wealth: '💰', health: '🏥', love: '💕', career: '📈' };
+          return map[showWish.value] || '🎊';
+        });
+        
+        const wishText = computed(() => {
+          const map = { 
+            wealth: '祝你财源广进，日进斗金！',
+            health: '祝你身体健康，百病不侵！',
+            love: '祝你们甜甜蜜蜜，永结同心！',
+            career: '祝你事业有成，步步高升！'
+          };
+          return map[showWish.value] || '新年快乐！';
+        });
+        
+        function createFirework() {
+          const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#A855F7', '#FFE66D', '#FF0000', '#00FF00'];
+          const id = Date.now();
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          
+          fireworks.value.push({
+            id,
+            x: Math.random() * 100,
+            color,
+            duration: 1000 + Math.random() * 1000,
+            delay: 0
+          });
+          
+          setTimeout(() => {
+            explosions.value.push({
+              id: id + 'exp',
+              x: fireworks.value.find(f => f.id === id)?.x || 50,
+              y: 20 + Math.random() * 20,
+              color,
+              duration: 800,
+              delay: 0
+            });
+          }, 1000);
+          
+          setTimeout(() => {
+            fireworks.value = fireworks.value.filter(f => f.id !== id);
+          }, 2000);
+          
+          setTimeout(() => {
+            explosions.value = explosions.value.filter(e => e.id !== id + 'exp');
+          }, 1800);
+        }
+        
+        function createParticles() {
+          const colors = ['🧧', '🎊', '✨', '🌟', '💫', '🪄'];
+          for (let i = 0; i < 20; i++) {
+            particles.value.push({
+              id: Date.now() + i,
+              x: Math.random() * 100,
+              y: Math.random() * 100,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              duration: 3 + Math.random() * 4,
+              delay: Math.random() * 3
+            });
+          }
+        }
+        
+        function updateCountdown() {
+          const now = new Date();
+          const nextYear = new Date('2027-01-01T00:00:00');
+          const diff = nextYear - now;
+          
+          countdown.value.days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          countdown.value.hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          countdown.value.minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          countdown.value.seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        }
+        
+        function lightLantern(id) {
+          const lantern = lanterns.value.find(l => l.id === id);
+          if (lantern) {
+            lantern.lit = !lantern.lit;
+            showToast('🏮 灯亮福到！');
+          }
+        }
+        
+        function submitWish() {
+          if (!name.value || !wish.value) {
+            showToast('请填写完整信息！');
+            return;
+          }
+          showToast('祝福已送达！🎊');
+          name.value = '';
+          wish.value = '';
+        }
+        
+        function showToast(msg) {
+          toast.value = msg;
+          setTimeout(() => { toast.value = ''; }, 3000);
+        }
+        
+        let fwInterval;
+        
+        onMounted(() => {
+          updateCountdown();
+          const countInterval = setInterval(updateCountdown, 1000);
+          createParticles();
+          fwInterval = setInterval(createFirework, 500);
+          
+          // Change lucky message every 5 seconds
+          setInterval(() => {
+            luckyMessage.value = luckyMessages[Math.floor(Math.random() * luckyMessages.length)];
+          }, 5000);
+        });
+        
+        onUnmounted(() => {
+          clearInterval(fwInterval);
+        });
+        
+        return {
+          name,
+          wish,
+          showWish,
+          toast,
+          countdown,
+          luckyMessage,
+          wishEmoji,
+          wishText,
+          fireworks,
+          explosions,
+          particles,
+          lanterns,
+          lightLantern,
+          submitWish
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
